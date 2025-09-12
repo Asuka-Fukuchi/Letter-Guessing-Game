@@ -1,15 +1,9 @@
-import { Button } from '@mui/material'
-
-function Score() {
+function Score({score, highScore}) {
     return (
         <>
             <div>
-                <p>Correct number</p>
-                <p>Score: </p>
-                <p>High score: </p>
-            </div>
-            <div>
-                <Button variant="contained">Play Again</Button>
+                <p>Score: {score}</p>
+                <p>High score: {highScore}</p>
             </div>
         </>
     )

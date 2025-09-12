@@ -1,21 +1,30 @@
+import { useState } from 'react';
 import { TextField, Button } from '@mui/material'
-import animals from './animals';
 
-function Question() {
-    const randomIndex = Math.floor(Math.random() * animals.length);
-    const animal = animals[randomIndex];
+function Question({ animal, onAnswer, gameOver }) {
+  const [input, setInput] = useState('');
 
-    return (
-        <>
-            <div>
-                <img src={animal.img} alt='animal image' width={300}/>
-                <div>
-                    <TextField id="outlined-basic" variant="outlined" />
-                    <Button variant="contained">Play</Button>
-                </div>
-            </div>
-        </>
-    )
+  const submit = () => {
+    if (gameOver) return; 
+    onAnswer(input);
+    setInput('');
+  };
+
+  if (!animal) return null;
+
+  return (
+    <div>
+      <img src={animal.img} alt="animal" width={300} />
+      <div>
+        <TextField
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          variant="outlined"
+        />
+        <Button onClick={submit} variant="contained" disabled={gameOver}>Play</Button>
+      </div>
+    </div>
+  );
 }
 
 export default Question;
