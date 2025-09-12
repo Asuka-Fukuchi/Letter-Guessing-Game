@@ -1,16 +1,14 @@
 import { TextField, Button } from '@mui/material'
+import animals from './animals';
 
 function Question() {
+    const randomIndex = Math.floor(Math.random() * animals.length);
+    const animal = animals[randomIndex];
 
     return (
         <>
-            <div className="title">
-                <h1>Letter Guessing Game</h1>
-                <h2>With which letter does it start</h2>
-            </div>
             <div>
-                <p>Question number: </p>
-                <img />
+                <img src={animal.img} alt='animal image' width={300}/>
                 <div>
                     <TextField id="outlined-basic" variant="outlined" />
                     <Button variant="contained">Play</Button>
